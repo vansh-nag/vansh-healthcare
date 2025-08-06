@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Appointment - Health Centre</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Book an Appointment</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="book.html" class="active">Book Appointment</a>
+      <a href="view.html">View Appointments</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <form id="appointmentForm">
+        <label for="patientName">Full Name:</label>
+        <input type="text" id="patientName" name="patientName" required />
+
+        <label for="patientEmail">Email:</label>
+        <input type="email" id="patientEmail" name="patientEmail" required />
+
+        <label for="doctor">Select Doctor:</label>
+        <select id="doctor" name="doctor" required>
+          <option value="">--Select--</option>
+          <option value="Dr. Alice Smith">Dr. Alice Smith (General Physician)</option>
+          <option value="Dr. Bob Johnson">Dr. Bob Johnson (Cardiologist)</option>
+          <option value="Dr. Carol White">Dr. Carol White (Dermatologist)</option>
+          <option value="Dr. David Lee">Dr. David Lee (Orthopedic Surgeon)</option>
+        </select>
+
+        <label for="date">Appointment Date:</label>
+        <input type="date" id="date" name="date" required min="" />
+
+        <label for="time">Appointment Time:</label>
+        <input type="time" id="time" name="time" required />
+
+        <button type="submit">Book Appointment</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Health Centre. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Set min date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    const form = document.getElementById('appointmentForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = form.patientName.value.trim();
+      const email = form.patientEmail.value.trim();
+      const doctor = form.doctor.value;
+      const date = form.date.value;
+      const time = form.time.value;
+
+      if (!name || !email || !doctor || !date || !time) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      // Create appointment object
+      const appointment = {
+        id: Date.now(),
+        name,
+        email,
+        doctor,
+        date,
+        time
+      };
+
+      // Save to localStorage
+      let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+      appointments.push(appointment);
+      localStorage.setItem('appointments', JSON.stringify(appointments));
+
+      // Redirect to confirmation page with appointment id in query string
+      window.location.href = confirm.html?id=${appointment.id};
+    });
+  </script>
+</body>
+</html>

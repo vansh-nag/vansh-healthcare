@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Photo Gallery - Health Centre</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .gallery-container img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .gallery-container img:hover {
+      transform: scale(1.05);
+    }
+    h1 {
+      text-align: center;
+      margin-top: 40px;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation (Same as other pages) -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="book.html">Book</a>
+    <a href="view.html">Appointments</a>
+    <a href="contact.html">Contact</a>
+    <a href="gallery.html" class="active">Gallery</a>
+  </nav>
+
+  <!-- Gallery Heading -->
+  <h1>Our Hospital & Doctor Gallery</h1>
+
+  <!-- Gallery Section -->
+  <div class="gallery-container">
+    <img src="images/hospital1.jpg" alt="Hospital View">
+    <img src="images/hospital2.jpg" alt="Reception Area">
+    <img src="images/doctor1.jpg" alt="Doctor 1">
+    <img src="images/doctor2.jpg" alt="Doctor 2">
+    <img src="images/lab.jpg" alt="Lab Area">
+    <img src="images/ot.jpg" alt="Operation Theatre">
+    <!-- Add more photos as needed -->
+  </div>
+
+</body>
+</html>

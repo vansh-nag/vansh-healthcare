@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Appointments - Health Centre</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+    }
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 0.5em;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Appointments</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="book.html">Book Appointment</a>
+      <a href="view.html" class="active">View Appointments</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <table id="appointmentsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Appointments will be inserted here -->
+        </tbody>
+      </table>
+      <p id="noAppointmentsMsg" style="display:none;">No appointments found.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Health Centre. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const tbody = document.querySelector('#appointmentsTable tbody');
+    const noMsg = document.getElementById('noAppointmentsMsg');
+
+    function loadAppointments() {
+      const appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+      tbody.innerHTML = '';
+      
+      if (appointments.length === 0) {
+        noMsg.style.display = 'block';
+        document.getElementById('appointmentsTable').style.display = 'none';
+        return;
+      } else {
+        noMsg.style.display = 'none';
+        document.getElementById('appointmentsTable').style.display = 'table';
+      }
+
+      appointments.forEach(appointment => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${appointment.name}</td>
+          <td>${appointment.email}</td>
+          <td>${appointment.doctor}</td>
+          <td>${appointment.date}</td>
+          <td>${appointment.time}</td>
+          <td><button data-id="${appointment.id}">Delete</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Handle delete button
+    tbody.addEventListener('click', (e) => {
+      if (e.target.tagName.toLowerCase() === 'button') {
+        const id = e.target.getAttribute('data-id');
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        appointments = appointments.filter(a => a.id != id);
+        localStorage.setItem('appointments', JSON.stringify(appointments));
+        loadAppointments();
+      }
+    });
+
+    loadAppointments();
+  </script>
+</body>
+</html>

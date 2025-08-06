@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointment Confirmed - Health Centre</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Appointment Confirmation</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="book.html">Book Appointment</a>
+      <a href="view.html">View Appointments</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="confirmationSection">
+      <h2>Thank You for Booking!</h2>
+      <p>Your appointment details:</p>
+      <ul id="detailsList"></ul>
+      <a href="view.html" class="btn">View All Appointments</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Health Centre. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Get appointment id from url params
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+
+    const appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+    const appointment = appointments.find(a => a.id == id);
+
+    const detailsList = document.getElementById('detailsList');
+
+    if (appointment) {
+      detailsList.innerHTML = `
+        <li><strong>Name:</strong> ${appointment.name}</li>
+        <li><strong>Email:</strong> ${appointment.email}</li>
+        <li><strong>Doctor:</strong> ${appointment.doctor}</li>
+        <li><strong>Date:</strong> ${appointment.date}</li>
+        <li><strong>Time:</strong> ${appointment.time}</li>
+      `;
+    } else {
+      detailsList.innerHTML = <li>Appointment not found.</li>;
+    }
+  </script>
+</body>
+</html>
